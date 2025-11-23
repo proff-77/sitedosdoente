@@ -1,0 +1,151 @@
+
+
+/* Área superior com título + logo */
+
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Tamanho da logo */
+.logo {
+    width: 90px;
+    height: auto;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,0.2));
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #000;           /* fundo preto */
+    color: #fff;                /* texto branco */
+}
+
+/* === HEADER === */
+header {
+    padding: 30px;
+    background: #111;           /* preto mais claro */
+    border-bottom: 1px solid #222;
+}
+
+header h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+nav a {
+    margin-right: 20px;
+    font-size: 18px;
+    text-decoration: none;
+    color: #ccc;                /* cinza claro */
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fff;                /* branco no hover */
+}
+
+/* === SEÇÕES === */
+.secao {
+    padding: 50px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.secao h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+/* === SEÇÃO TÍTULOS === */
+
+.lista-titulos {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.titulo-item {
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #222;
+    box-shadow: 0 0 10px rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.titulo-item:hover {
+    box-shadow: 0 0 15px rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.titulo-item h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.titulo-item p {
+    color: #ccc;
+    font-size: 16px;
+}
+
+/* === CARDS === */
+.cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 260px;
+    background: #111;           /* card preto */
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.05); 
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #222;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(255,255,255,0.15);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.card h3 {
+    margin-top: 10px;
+    font-size: 22px;
+    color: #fff;
+}
+
+.card p {
+    font-size: 15px;
+    color: #ccc;
+}
+/* === TROFÉUS NAS LISTAS === */
+
+.titulo-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.trofeu {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: brightness(1.8);
+    opacity: 0.9;
+}
+
+

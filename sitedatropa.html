@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="auhthor" content="Pedro Santiago">
+  <title>A história dos 4 amigos</title>
+  <link rel="stylesheet" href="sitedatropa.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"><img src="os4.jpg" class="avatar"></div>
+      <div>
+        <div class="title">Os 4 amigos</div>
+        <div class="subtitle">Uma viadagem pra contar a nossa história</div>
+      </div>
+    </div>
+    <nav class="controls">
+      <button class="btn" data-scroll="inicio">Início</button>
+      <button class="btn" data-scroll="timeline">Linha do tempo</button>
+      <button class="btn" data-scroll="amigos">Amigos</button>
+      <button class="btn" id="toggleTheme">Trocar tema</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="card story fade-up">
+        <h2>Era uma vez — como tudo começou</h2>
+        <p>Em meio a tantos 4v4, resolveram chamar o melhor da tropa pra completar um 4x4 (PROFF), que se juntou com o Dark pra bater nuns bot. Logo após, Dark viu que o proff era o melhor do ff e pediu para se juntar a ele, então como dark não tinha amigos ele foi incluído em um grupo com o proff, ppx e shark. Esse trio já se conhecia desde a elite zn, guilda onde os 3 competiam. E desde então, as desgraças não se separaram mais. </p>
+
+        <div class="timeline" id="timelinePreview">
+          <!-- exemplos de eventos; substitua com a história real -->
+          <div class="event">
+            <div class="dot"></div>
+            <div>
+              <strong>Dia 13 de agosto de 2021</strong>
+              <div class="muted">Criação do grupo do Whatsapp para combinar as jogatinas.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="details">
+        <div class="card photo fade-up"><img src="4.jpeg" class="trofeu"></div>
+        <div class="card friends fade-up">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><strong>Os 4</strong><div class="muted">Toque em um nome para ver mais</div></div>
+            <div class="pill">4 amigos</div>
+          </div>
+
+          <div class="friend" data-friend="1" tabindex="0">
+            <div class="avatar"><img src="proff.jpeg" class="avatar"></div>
+            <div class="friend-info">
+              <h3>Proff</h3>
+              <small class="muted">Conhecido como rei do 4x4 e o mellhor do a10</small>
+            </div>
+          </div>
+
+          <div class="friend" data-friend="2" tabindex="0">
+            <div class="avatar"><img src="dark.jpeg" class="avatar"></div>
+            <div class="friend-info">
+              <h3>Dark</h3>
+              <small class="muted">Rei do cangaço, uma mulher por dia</small>
+            </div>
+          </div>
+
+          <div class="friend" data-friend="3" tabindex="0">
+            <div class="avatar"><img src="shark.jpeg" class="avatar"></div>
+            <div class="friend-info">
+              <h3>Shark</h3>
+              <small class="muted">Melhor ip do grupo, rei das sub 12</small>
+            </div>
+          </div>
+
+          <div class="friend" data-friend="4" tabindex="0">
+            <div class="avatar"><img src="ppx.jpeg" class="avatar"></div>
+            <div class="friend-info">
+              <h3>Ppx</h3>
+              <small class="muted">O mlk mais mentiroso de cotia</small>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </section>
+
+    <section id="timeline" class="card fade-up" style="margin-top:18px">
+      <h2>Algumas jogatinas</h2>
+      <p class="muted">Melhores momentos da tropa</p>
+
+      <div style="margin-top:12px">
+        <div class="event">
+          <div class="dot"></div>
+          <div>
+            <strong>Minezin era de lei</strong>
+            <p class="muted"><img src="mine.jpeg" class="trofeu"></p>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="dot"></div>
+          <div>
+            <strong>Uno</strong>
+            <p class="muted"><img src="uno.jpeg" class="trofeu"></p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="amigos" style="margin-top:18px">
+      <div class="card fade-up">
+        <h2>Detalhes dos amigos</h2>
+        <p class="muted">Clique em um amigo (na coluna à direita) para ver uma nota rápida sobre ele abaixo.</p>
+
+        <div id="friendDetail" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Página criada para praticar <strong>HTML</strong> e <strong>CSS</strong>. Edite o arquivo para personalizar nomes, fotos e datas.
+  </footer>
+
+  <script>
+    // smooth scroll for header buttons
+    document.querySelectorAll('[data-scroll]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const id = btn.getAttribute('data-scroll');
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    })
+
+    // friend detail filler
+    const details = {
+      1: {name:'Proff', text:'Mlk prodigio, era o melhor, mas a decepção amorosa por uma mulher de franja loira o corrompeu.'},
+      2: {name:'Dark', text:'Tinha futuro pra substituir lampião, se perdeu nas drogas e não consegue amar somente uma mulher.'},
+      3: {name:'Shark', text:'É o julius do grupo, já trabalhou até como padeiro e não consegue largar as sub12. Traiu mais que o neymar.'},
+      4: {name:'Ppx', text:'Mlk ratiava, era 1 webnamoro por semana e ainda pegou 3 irmãs na praia. Ficou 3 anos falando que ia trocar de celular e nunca trocou.'}
+    };
+
+    document.querySelectorAll('.friend').forEach(el=>{
+      el.addEventListener('click',()=> showFriend(el.dataset.friend));
+      el.addEventListener('keydown',(e)=>{ if(e.key==='Enter' || e.key===' ') showFriend(el.dataset.friend) })
+    })
+
+    function showFriend(id){
+      const where = document.getElementById('friendDetail');
+      const d = details[id];
+      if(!d) return;
+      where.innerHTML = `\n        <div style="display:flex;gap:12px;align-items:center">\n          <div style=\"width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px\">${d.name.charAt(0)}</div>\n          <div>\n            <strong>${d.name}</strong>\n            <div class=\"muted\">${d.text}</div>\n          </div>\n        </div>\n      `;
+      where.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    // theme toggle (simple invert) — you can expand
+    const toggle = document.getElementById('toggleTheme');
+    toggle.addEventListener('click',()=>{
+      const root = document.documentElement;
+      const dark = root.style.getPropertyValue('--bg') === '#0f1724';
+      if(dark){
+        root.style.setProperty('--bg','#ffffff');
+        root.style.setProperty('--card','#ffffff');
+        root.style.setProperty('--accent','#0066ff');
+        root.style.setProperty('--muted','#475569');
+        document.body.style.background = 'linear-gradient(180deg,#f8fafc,#e6eef6)';
+        document.body.style.color = '#0b1220';
+      } else {
+        root.style.setProperty('--bg','#0f1724');
+        root.style.setProperty('--card','#0b1220');
+        root.style.setProperty('--accent','#ff6b6b');
+        root.style.setProperty('--muted','#9aa4b2');
+        document.body.style.background = 'linear-gradient(180deg,#071028 0%, #0b1220 100%)';
+        document.body.style.color = '#e6eef6';
+      }
+    })
+
+    // simple intersection observer for reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('visible');
+      })
+    },{threshold:.12});
+    document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
